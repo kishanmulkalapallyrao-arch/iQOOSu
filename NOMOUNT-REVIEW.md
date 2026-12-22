@@ -126,8 +126,8 @@ for the latest Duck report and root-view results. NoMount is still disabled.
 
 ### Loader admission probe
 
-The invalid-input diagnostic `tools/diagnose_nomount_loader.py` submits no valid
-module image. Under sux UID 0, empty init_module returns ENOEXEC (8), and
+The historical invalid-input diagnostic (removed from the public source cleanup)
+submitted no valid module image. Under sux UID 0, empty init_module returns ENOEXEC (8), and
 finit_module with fd -1 returns EBADF (9). Under shell UID 2000 both return
 EPERM (1). Root reaches input validation, so the initial permission gate does
 not explain the actual module rejection. Later policy or module validation

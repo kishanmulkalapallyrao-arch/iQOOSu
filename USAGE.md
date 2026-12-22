@@ -4,10 +4,6 @@ For the project overview, current build prerequisites, and publication caveats,
 start with [README.md](README.md). This guide preserves historical feature and
 device-testing notes; it is not a compatibility guarantee for other phones.
 
-For the separate stripped-down app (timer setup, Wireless ADB, and optional
-KernelSU loading only), see [IQOOSu Minimal](minimal-edition/README.md).
-Build it with `python build_minimal.py`; the original app remains separate.
-
 Local Android manager for the owner's existing `sux` root on the tested ARM64
 Vivo I2401. Uses the dark lavender theme, Poppins on the component pages, a
 floating icon navigation bar, and fixed-height status cards below the header.
