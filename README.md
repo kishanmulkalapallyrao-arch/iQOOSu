@@ -4,188 +4,154 @@
 
 # IQOOSu
 
-**An experimental root-control workspace for compatible IQOO / Vivo devices.**
-
-Root setup, built-in module integrations, system CA overlays, Package Studio,
-and OriginOS tools in one Android app.
+**Root tools, modules, and a little more control over your iQOO.**
 
 ![Version](https://img.shields.io/badge/version-0.10.4-2563eb)
 ![Architecture](https://img.shields.io/badge/architecture-ARM64-334155)
 ![Status](https://img.shields.io/badge/status-experimental-f59e0b)
 
-[Features](#features) | [Build](#build-from-source) | [Getting started](#getting-started) | [Documentation](#documentation) | [Security](SECURITY.md)
+[Features](#features) | [Build](#build-from-source) | [Getting started](#getting-started) | [Docs](#documentation)
 
 </div>
 
-> **Know your device.** IQOOSu is not a universal root solution or a bootloader unlocker. The recorded test device is an IQOO/Vivo I2401 with a compatible `sux` environment. Root payloads, kernel modules, and recovery behavior depend on the exact device, firmware, and kernel. Android API compatibility alone does not establish support.
+IQOOSu brings root setup, Zygisk, app controls, and OriginOS tweaks into one app.
+Pair over wireless ADB, manage your modules, set up file overlays, or choose which
+apps show up in Origin Island without jumping between a pile of separate tools.
+
+It's built around `sux` on compatible iQOO / Vivo devices. Testing so far is on
+the I2401, so don't assume every feature works on every phone or firmware.
+This isn't a bootloader unlocker or a universal root method.
 
 ## Features
 
-| Area | What it provides |
-| --- | --- |
-| Root dashboard | Device, kernel, SELinux, and process seccomp status, plus root setup controls. |
-| Wireless ADB | Direct pairing from Android's Wireless debugging flow; this path does not require Shizuku. |
-| Modules | Integrations for Zygisk Next, Zygisk Vector, HMA OSS, and driver-dependent NoMount functionality. |
-| File overlays | App-scoped file overlays using private mount namespaces without a kernel module. |
-| Root terminal | One-shot command execution with a 120-second timeout. This is not an interactive PTY; working directory and environment do not persist between commands. |
-| Certificates and proxy | Public CA import, temporary read-only trust overlays, and HTTP proxy tooling. Private-key inputs are rejected. |
-| Device tools | App root grants, keystore tooling, IQOO display controls, and Wi-Fi modes, subject to compatible inputs and device support. |
-| Appearance | Custom wallpapers, tint, accent colors, and configurable cards. |
+### Built-in modules
 
-### Built-in modules and runtime controls
+The module controls live in IQOOSu, alongside root setup and runtime status.
 
-IQOOSu includes the following integrations in its own root-management workflow.
-**Bundled does not mean supported on every phone:** kernel-backed features need
-a matching kernel, runtime hooks need a working Zygisk environment, and OEM
-features need the corresponding firmware services.
+- **Zygisk Next 1.5.2 (864)**: activate or deactivate the runtime through `sux` and check its status. Restart Android when needed, and stick to one Zygisk runtime at a time.
+- **Zygisk Vector 2.2 (3080)**: manage Vector alongside Zygisk Next for hook-based features. Check runtime status after a restart to confirm it's loaded.
+- **HMA OSS**: an oss-173-based build with IQOOSu query fixes, app-list filtering, Settings templates, and configurable scopes. It uses direct Zygisk integration and keeps your existing configuration. Settings coverage is still partial.
+- **NoMount 2.2.0 (605 / API 22)**: systemless file-replacement rules, with per-UID exclusions for apps that need the original files. It needs a compatible kernel driver; the recorded I2401 test hit a driver-loading permission error.
+- **SUSFS LKM v2.3.0-r18.9-1**: an optional loader with status, active rules, custom paths, and kernel logging controls. AVC masking appears where the kernel supports it. The included module targets Android 15 / kernel 6.6, specifically the recorded `6.6.127-android15` test kernel.
 
-| Component | Included functionality | Requirements and limits |
-| --- | --- | --- |
-| **Zygisk Next** | Bundled version 1.5.2 (864), with activation, deactivation and runtime status through `sux`. | Runtime changes can require restarting Android. Do not combine competing Zygisk runtimes. |
-| **Zygisk Vector** | Bundled Vector 2.2 (3080), managed alongside Zygisk Next for integrated hook-based functionality. | Installation alone does not mean hooks are loaded; check runtime status after restart. |
-| **HMA OSS** | Integrated oss-173-based build with IQOOSu query fixes, app-list filtering, Settings templates and configurable scopes through its manager. Existing configuration is preserved. | Uses direct Zygisk integration; Settings coverage is partial, not universal concealment of debugging or device state. |
-| **NoMount** | Bundled 2.2.0 (605 / API 22), systemless file-replacement rules and per-UID original-view exclusions. | Requires its compatible kernel driver. Recorded I2401 tests returned a module-loading permission error; installed but disabled is not operational support. |
-| **SUSFS LKM** | Integrated v2.3.0-r18.9-1 loader and kernel module, status, active-rule inspection, kernel logging controls and custom path rules. | The included module targets Android 15 kernel 6.6, with provenance recording the test kernel as 6.6.127-android15. Other builds are not established as compatible. AVC masking is exposed only when its required kernel support is available. |
+NoMount and SUSFS are separate integrations. SUSFS doesn't patch your boot image,
+but it still needs a matching kernel and module-loading support. Neither is a
+promise that every app will accept root or pass hardware-backed attestation.
 
-SUSFS is a separate optional integration, not a replacement name for NoMount.
-Its loader does not patch a boot image; it still needs kernel module-loading
-support and a compatible binary. Neither integration guarantees that an app
-will accept a modified device or that hardware-backed attestation will pass.
+### App file overlays
 
-### App-scoped file overlays
+Want a replacement file to be visible to one app without changing it for
+everything else? Open **Zygisk > App file overlays**.
 
-**Zygisk > App file overlays** provides a userspace alternative for a subset of
-NoMount's file-replacement use cases, without loading a kernel module.
+- Pick an app, import a replacement, and point it at an existing file.
+- Toggle individual rules or switch the whole setup on and off.
+- Test the mount namespace before reopening the app.
+- Keep replacements read-only and scoped to that app; leave the global files alone.
+- Roll back the transaction if any rule fails.
 
-- Select an application, import a replacement file, and choose an existing target.
-- Manage a master switch and individual rules; inspect component and launch status.
-- Test a disposable mount namespace before reopening the selected app.
-- Apply read-only replacements in private namespaces, leaving global files and unselected apps unchanged.
-- Roll back the whole replacement transaction if any rule fails, rather than exposing a partially modified view.
+This works in userspace, without NoMount's kernel driver. Targets must be regular
+files under `/system/etc/`, `/system_ext/etc/`, `/product/etc/`, `/vendor/etc/`,
+or `/odm/etc/`. Reopen the app after changing a rule.
 
-Supported targets are existing regular files under `/system/etc/`,
-`/system_ext/etc/`, `/product/etc/`, `/vendor/etc/`, and `/odm/etc/`.
-Reopen the affected app after changing rules. This is not a general writable
-system partition or a full implementation of NoMount's kernel features.
-See [the overlay report](FILE-OVERLAYS-REPORT.md) for the complete scope.
+### System CA overlays and proxy
 
-### System CA overlays and proxy routing
+The **Certificates** page lets you add a public CA without rewriting the system
+partition. Stock roots stay in place, with temporary read-only overlays for
+Android's system and Conscrypt certificate stores.
 
-The **Certificates** page manages public trust certificates without rewriting
-the system partition:
+Import a public X.509 CA, check the mount views and system trust store, and turn
+the overlay off when you're done. Private keys, expired or non-CA certificates,
+and files larger than 1 MiB are rejected.
 
-- Import one public X.509 CA certificate at a time, including the public CA from an existing `mitmproxy_ca` setup.
-- Reject private-key inputs, expired certificates, non-CA certificates and imports over 1 MiB.
-- Preserve stock roots while overlaying `/system/etc/security/cacerts` and `/apex/com.android.conscrypt/cacerts` with read-only certificate generations.
-- Check init/Zygote mount views and the app's Android system certificate store; deactivate IQOOSu's overlays when no longer needed.
-- Configure USB/current-PC or network HTTP proxy routing. The included `usb_proxy.py` helper runs a host-side mitmproxy listener with ADB reverse forwarding.
-
-Trust mounts are temporary, and apps may cache their trust state. Restart them
-after changes. Apps using independent trust stores, ignoring Android's proxy,
-or enforcing certificate pinning are not automatically intercepted. Use these
-tools only on devices and traffic you are authorized to inspect.
+For traffic inspection, choose USB/current-PC or network HTTP proxy routing.
+The `usb_proxy.py` helper runs mitmproxy on your PC and sets up ADB reverse
+forwarding. Restart apps after trust changes. Certificate pinning and apps that
+use their own trust store or ignore the proxy still need separate handling.
 
 ### Package Studio
 
-Open **Tools > Package Studio** for the integrated package-record inspector and
-editor. Its bundled interface uses an allowlisted native bridge, rather than
-an unrestricted remote webpage or arbitrary shell bridge.
+**Tools > Package Studio** gives you a closer look at Android's package records,
+including current and historical signing certificates.
 
-- Inspect package records and their current or historical signing certificates.
-- Validate replacement public X.509 certificates supplied as DER hex or PEM.
-- Review changes before queuing one transaction; discard pending changes or queue an undo from history.
-- Apply a queued edit through a supervised Android framework restart, with stopped-process checks, stale-snapshot rejection and post-start verification.
-- Retain private backups and transaction history, with a recovery action for unfinished transactions.
+- Inspect records and validate replacement public certificates in PEM or DER hex.
+- Review edits before queuing a transaction, or discard them.
+- Apply changes through a supervised Android framework restart.
+- Keep backups and transaction history, queue an undo, or recover an unfinished transaction.
 
-**Editing cached signing records does not re-sign an APK or create a valid
-certificate-rotation proof.** Android may reject a package or its updates if
-the cached record differs from the APK. Power loss or loss of temporary root
-can require manual recovery; there is no early-boot recovery service.
-Read [Package Studio's guide](ports/package_studio/README.md) before applying edits.
+It checks for stopped processes and stale snapshots before applying changes,
+then verifies the result after startup.
 
-### iQOO and OriginOS-specific integrations
+**This edits cached package records; it doesn't re-sign an APK.** Mismatched
+records can break installs or updates, and interrupted changes may need manual
+recovery. Read the [Package Studio guide](ports/package_studio/README.md) first.
 
-The **Tools > OriginOS apps** page connects supported apps to native firmware
-features. These are integrations with existing OEM components, not ports that
-install OriginOS features on other Android distributions.
+### OriginOS and iQOO extras
 
-| Feature | Controls and behavior |
+Open **Tools > OriginOS apps** to connect supported apps to features already
+present in your firmware.
+
+| Feature | What you can do |
 | --- | --- |
-| **Game Space** | Add selected apps to the native game environment; available optimizations depend on the app and device. |
-| **Origin Player** | Select music/audio apps for the native player integration. Apps must provide compatible media controls and track metadata. |
-| **Origin Island** | Maintain a separate audio-app selection for Island media controls. Enable **Show on Origin island** in Player settings, start playback, then leave the music app. |
-| **Monster Halo** | Select audio apps for rear-light music syncing and the native Applied apps list. Halo selections are separate from Player/Island; behavior follows native effects, scheduling, volume and power-saving rules. |
-| **Display enhancements** | IQOO SPCL controls for MEMC, super resolution and app support. Requires Vector, compatible display hardware/firmware and the separately supplied renderer APK. |
+| **Game Space** | Add apps to the native game environment and use the optimizations your device offers. |
+| **Origin Player** | Choose music apps for the native player. They need compatible media controls and track metadata. |
+| **Origin Island** | Choose audio apps for Island media controls separately from Player. Turn on **Show on Origin island** in Player settings, play something, then leave the music app. |
+| **Monster Halo** | Choose apps for rear-light music sync and the native Applied apps list. Halo has its own selection and follows the phone's effects, schedule, volume, and power-saving settings. |
+| **Display enhancements** | IQOO SPCL controls for MEMC, super resolution, and app support. Needs Vector, compatible hardware/firmware, and a separate renderer component. |
 
-Setup can restart the relevant OEM app to load its integration; return from
-its native settings to refresh the connection. Halo requires a device with
-the corresponding hardware and services. The home dashboard also reads the
-firmware's OriginOS display version beside Android.
+Setup may restart the relevant OEM app. Return from its settings to refresh
+the connection. These controls use native firmware services: they don't add
+OriginOS or Halo hardware to a phone that doesn't have them. Support across
+other OriginOS releases, Funtouch OS, and other ROMs hasn't been verified.
 
-**Compatibility:** recorded testing is on an iQOO/Vivo I2401. There is no
-verified all-device support matrix for OriginOS, Funtouch OS or other ROMs.
-An Android version, OEM brand, or visible feature card alone is not proof of
-support. The Android OS version and the kernel's Android build target are
-different compatibility checks.
+### Everyday tools
 
-### Root access, utilities and personalization
+- **Wireless ADB:** pair from the notification or manual port flow. Uses the app's own authenticated bridge; no Shizuku needed.
+- **Root dashboard:** see device, kernel, SELinux, and process seccomp status, plus the firmware's OriginOS version.
+- **Root controls:** reuse or repair `sux`, opt into recovery after boot/unlock, and restart Android's framework when needed. Root is temporary; reboot restoration is opt-in.
+- **Per-app root:** choose which apps can use `su`, with a Termux shortcut and preservation of an existing executable.
+- **Root terminal:** run and stop commands, browse history, and copy or clear output. Commands have a 120-second timeout and each starts in a fresh shell, rather than an interactive terminal session.
+- **Keystore tools:** inspect entries and sign text with eligible keys when the optional component is available. Key authentication and hardware restrictions still apply; private keys aren't exported.
+- **Wi-Fi controls:** request high-performance or low-latency modes and view the command results. The hardware decides how to handle those requests.
+- **Privacy and diagnostics:** control status visibility and screen capture, inspect diagnostics, and manage SELinux controls for the current boot.
+- **Make it yours:** wallpapers, accent colors, surface tint, opacity, configurable cards, swipe navigation, and reduced motion.
 
-- **Direct wireless ADB:** pair from Android's pairing notification or manual port flow, using the app's own RSA identity and authenticated local bridge. Shizuku is not required.
-- **Root lifecycle:** reuse or repair existing `sux` access, inspect kernel/SELinux/process seccomp status, opt into bounded root recovery after boot/unlock, and restart Android's framework when needed.
-- **Per-app root access:** manage which apps may use `su`, with support for the Termux shortcut and preservation of an existing executable.
-- **Root terminal:** command history, copy/clear, run/stop controls and a 120-second command timeout. Each command uses a fresh shell; this is not an interactive PTY.
-- **Keystore:** inspect key entries and explicitly sign text with eligible keys. Authentication, ownership and hardware policy still apply; this does not export private keys. The optional port's binary is excluded from this public tree.
-- **Wi-Fi controls:** request high-performance or low-latency modes and report command results. An accepted request is not proof of the hardware's actual operating mode.
-- **Privacy and maintenance:** app privacy controls for status visibility and secure-window capture, diagnostics and current-boot SELinux controls. Review security consequences before changing policy.
-- **Appearance:** custom wallpaper, accent and surface tint, opacity controls, configurable cards, swipe navigation and reduced motion.
-
-### Important limits
-
-- Root is temporary. Reboot restoration is opt-in and bounded.
-- An installed module is not necessarily operational. The recorded I2401 NoMount tests encountered a kernel-driver loading permission error.
-- The root bridge uses authentication and an on-device RSA identity. Failed root commands are not replayed through an alternate transport.
-- Recovery can enable authenticated ADB over TCP port `5555`, which is a device-wide listener. Use trusted networks and disable it when no longer needed.
-- CA trust changes and HTTP proxy configuration do not bypass certificate pinning or guarantee interception of every app. Optional policy changes can reduce device isolation.
-- Some integrations depend on binary inputs that are not rebuilt from this source tree. Two device-extracted components are deliberately excluded from this public repository; see [Source and licensing](#source-and-licensing).
-
-## Main application
-
-This repository contains the main IQOOSu app: package ID `dev.iqoosu.manager`, version `0.10.4` (code `33`). Build with `python build.py`; the output is `build/IQOOSu.apk`.
+Keep backups before changing package records or system behavior. Root recovery
+can open authenticated ADB on TCP port `5555`; use a trusted network and turn it
+off when you no longer need it.
 
 ## Build from source
 
-The build scripts invoke Android SDK, NDK, and JDK tools directly. There is no top-level Gradle build. The supplied paths and tool invocations are **Windows-oriented**.
+The main app is `dev.iqoosu.manager`, version **0.10.4** (code **33**).
+The build uses Python to call SDK, NDK, and JDK tools directly, not a top-level
+Gradle project. The scripts are set up for Windows.
 
-### Prerequisites
+### What you'll need
 
-- Python 3 and a JDK with `java`, `javac`, and `keytool` available on `PATH`.
-- An Android SDK selected by `ANDROID_HOME`. The fallback location is `$HOME/scoop/apps/android-clt/current`.
+- Python 3 and a JDK with `java`, `javac`, and `keytool` on `PATH`.
+- Android SDK, with `ANDROID_HOME` pointing to it. The fallback is `$HOME/scoop/apps/android-clt/current`.
 - SDK platform at `platforms/android-37.0/android.jar` and Build Tools `37.0.0`.
-- Android NDK `28.2.13676358`, including its Windows x86_64 toolchain, for builds using native helpers.
-- `adb` for installation and device interaction; it is not needed for the offline source tests below.
+- Android NDK `28.2.13676358`, including the Windows x86_64 toolchain.
+- `adb` to install the app and work with a device.
 
-The app manifest's minimum SDK is 28 and target SDK is 37. These are packaging requirements, not a promise that the root payloads work across those Android versions.
-
-### Clone and build
+The manifest uses minimum SDK 28 and target SDK 37. Root and OEM features have
+their own device and kernel requirements.
 
 ```powershell
 git clone https://github.com/xAmarnath/IQOOSu.git
 cd IQOOSu
 
-# Set this to your own SDK location.
 $env:ANDROID_HOME = "C:\Android\Sdk"
-
-# Create a LOCAL development key. Never commit or share the resulting file.
-keytool -genkeypair -keystore local-signing.p12 -storetype PKCS12 -storepass android -keypass android -alias iqoosu -dname "CN=IQOOSu Local Development" -keyalg RSA -keysize 3072 -validity 3650
-
 python build.py
 ```
 
-`android` is a public development-signing convention, not a private credential. The generated signing key must remain local; use a separate, secure release-signing process for distribution. The build can generate its development key if missing. APKs signed with different keys cannot update the same installed package in place.
+Change the SDK path to yours. The build can generate a local development signing
+key if one is missing; keep that key out of Git. Use your own release key for
+distribution, and remember that changing keys prevents an in-place app update.
 
-The build supports an alternate output directory through `IQOOSU_BUILD_DIR`. Its two excluded device-extracted integrations are unavailable unless you supply authorized copies at the documented paths. This repository does not claim a feature-complete, independently reproducible build.
+The APK goes to `build/IQOOSu.apk`. Set `IQOOSU_BUILD_DIR` to use another output
+directory. Optional display and keystore integrations need separate components.
 
-### Offline checks
+### Quick checks
 
 ```powershell
 python tools/check_source_encoding.py
@@ -193,58 +159,52 @@ python tests/test_status_codec.py
 python tests/test_ca_parser.py
 ```
 
-The parser checks require a JDK; the CA parser check also requires Python's `cryptography` package. Other device-oriented test and repair scripts can install software, alter policy, mount filesystems, or restart services. Do not run every script or use broad test discovery against a connected phone without reviewing what it does.
+The parser checks need a JDK, and the CA check also needs Python's `cryptography`
+package. Don't run every test or repair script blindly against your phone:
+some install software, change policy, mount filesystems, or restart services.
 
 ## Getting started
 
-1. Build and install IQOOSu only on a compatible device.
-2. Enable Android Developer options and **Wireless debugging**.
-3. Open **Home > Root setup > gear > Pair from notification**. Grant the requested permissions and use Android's pairing-code dialog.
-4. Confirm the connection and review device/root status before invoking root setup or enabling any module.
-5. Enable only features your exact device supports. Keep a recovery plan and backups before modifying system behavior.
+1. Build and install the app on a compatible device.
+2. Enable **Developer options > Wireless debugging**.
+3. In IQOOSu, open **Home > Root setup > gear > Pair from notification** and follow the pairing-code dialog.
+4. Check the connection and root status before running root setup.
+5. Enable the modules and device features you want, checking their status as you go.
 
-For host-side tools, select a device with `ANDROID_SERIAL` when needed. `usb_proxy.py` also accepts `--serial`. Real device serials, pairing codes, and local addresses should stay out of commits.
+For host tools, use `ANDROID_SERIAL` to pick a device. `usb_proxy.py` also accepts
+`--serial`.
 
-## Repository layout
+## What's in the repo
 
 ```text
-app/                 Main Android application and packaged assets
-native/              Native root, policy, runner, and overlay helpers
-ports/               Source for integrated tooling
-vendor/              Third-party source, dependencies, and provenance
-tools/               Build checks and device-side utilities
+app/                 Android app and packaged assets
+native/              Root, policy, runner, and overlay helpers
+ports/               Integrated tools
+vendor/              Third-party source and dependencies
+tools/               Build checks and device utilities
 tests/               Offline checks and test harnesses
 artwork/             Project artwork
 ```
 
-Dependency and payload checksums are recorded in `vendor/releases.json`, `vendor/ports.json`, and `app/src/main/assets/root-setup/payloads.properties`, among other component manifests. Preserve these records when updating bundled inputs.
-
-`vendor/` is not a disposable cache. The main build compiles `vendor/adb/libadb-src` for wireless ADB, links its cryptographic dependencies and Liquid Glass renderer, and packages pinned module payloads. Native helpers use the vendored overlay headers. HMA and NoMount source and third-party license notices are retained alongside their integrations; removing these directories wholesale would break the build or discard component source and attribution.
+The ADB source and other build dependencies in `vendor/` are used by the main
+app, including wireless ADB, crypto, native overlay headers, and Liquid Glass.
+They're not leftover tools. Component versions and checksums live in the
+vendor manifests.
 
 ## Documentation
 
-| Guide | Contents |
-| --- | --- |
-| [Usage and implementation notes](USAGE.md) | Detailed feature behavior and existing project notes. |
-| [ADB testing](ADB-TESTING.md) | Device interaction and verification workflows. |
-| [USB proxy](USB-PROXY.md) | Host proxy and public CA setup. |
-| [After reboot](SUX-AFTER-REBOOT.md) | Root availability and restoration notes. |
-| [File overlays](FILE-OVERLAYS-REPORT.md) | Overlay implementation and recorded findings. |
-| [Security](SECURITY.md) | Credential hygiene and responsible reporting. |
+- [Usage notes](USAGE.md)
+- [ADB testing](ADB-TESTING.md)
+- [USB proxy setup](USB-PROXY.md)
+- [Root after reboot](SUX-AFTER-REBOOT.md)
+- [File overlay details](FILE-OVERLAYS-REPORT.md)
+- [Security](SECURITY.md)
 
-Historical reports describe particular local test runs, not a support matrix or guarantees for other devices.
+## Credits and license
 
-## Source and licensing
+IQOOSu uses work from ADB, Zygisk Next, Vector, HMA OSS, NoMount, SUSFS,
+Liquid Glass, and other upstream projects. Their notices and source information
+are kept with the corresponding components.
 
-This is a source publication with selected bundled dependencies, not a release archive. Private signing material, local configuration, tool databases, device evidence, and build outputs are excluded.
-
-The following local, device-extracted artifacts are **not published** because no redistribution license was supplied:
-
-- `app/src/main/assets/ports/iqoo_spcl/renderer.apk`
-- `app/src/main/assets/ports/keystore_viewer/keytool.jar`
-
-Their provenance metadata remains in `vendor/ports.json`. Obtain any required input only from a source you are authorized to use and redistribute; do not substitute an arbitrary download.
-
-Third-party notices and provenance are stored with the components in `vendor/`, bundled archives, and packaged asset license directories. Credit belongs to their upstream authors, including the bundled ADB, Zygisk, HMA OSS, and Liquid Glass projects; consult each component's metadata for provenance and terms. Preserve applicable notices when redistributing components.
-
-**No first-party license has been selected for IQOOSu.** Public repository visibility does not by itself grant an open-source license. Review the applicable terms before copying, modifying, or distributing code or binaries.
+IQOOSu is licensed under the [MIT License](LICENSE). Third-party components
+keep their own licenses.
