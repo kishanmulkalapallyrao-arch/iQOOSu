@@ -1,0 +1,6 @@
+{
+  "file": "HMA-OSS-IQOOSu-queryfix-2.zip",
+  "sha256": "850199ba9388238fa8ddffb873664279a4f4828a2bcc2b98c4cd3c07d1dfcafb",
+  "upstreamCommit": "0f4618be83c034c3a4935f4c33825c948ce171b3",
+  "patch": "oss-177 + Settings query projection preservation; official manager retained"
+}

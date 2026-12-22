@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Package Studio</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="signing.css?v=111"><link rel="stylesheet" href="theme.css"><script src="app.js?v=112" defer></script>
+<link rel="stylesheet" href="polish.css"></head>
+<body>
+<header><span class="eyebrow">PACKAGE RECORDS</span><div class="toolbar"><button id="selftest" class="secondary">Check</button><button id="refresh" class="secondary">Refresh</button></div></header>
+<div id="notice" role="status" aria-live="polite">Connecting to IQOOSu…</div>
+<section id="restartStatus" class="restart-status" role="status" aria-live="polite" hidden><strong id="restartTitle"></strong><p id="restartMessage"></p></section>
+<section id="queue" class="queue" hidden><div><strong>Queued edit</strong><p id="queueText"></p></div><div class="queue-actions"><button id="apply">Apply &amp; restart Android</button><button id="discard" class="secondary">Discard</button></div></section>
+<section id="recovery" class="queue" hidden><div><strong>Recovery available</strong><p id="recoveryText"></p></div><button id="recover">Restore backup</button></section>
+<main>
+<aside><div class="section-heading"><h2>Packages</h2><span id="count" class="badge">—</span></div><label for="search" class="sr-only">Search package names</label><input id="search" type="search" placeholder="Search package names…" autocomplete="off"><div class="filters" aria-label="Package filter"><button class="filter active" data-filter="all">All</button><button class="filter" data-filter="user">User</button><button class="filter" data-filter="system">System</button></div><div id="packages" class="packages" aria-label="Package records"></div></aside>
+<article id="workspace">
+<div id="empty" class="empty"><div class="empty-mark" aria-hidden="true">{ }</div><h2>Choose a package</h2><p>Inspect its settings, edit supported fields,<br>and review changes before applying.</p></div>
+<section id="selected" hidden><button id="backToList" class="secondary">Back to packages</button>
+<div class="package-heading"><span class="eyebrow">PACKAGE RECORD</span><h2 id="packageName"></h2><p id="pathSummary"></p></div>
+<nav class="tabs" aria-label="Package views"><button class="tab active" data-tab="edit">Metadata</button><button class="tab" data-tab="signing">Signing</button><button class="tab" data-tab="xml">Full XML</button><button class="tab" data-tab="dump">Android details</button></nav>
+<div id="editPanel"><p class="hint">Queued edits apply during a controlled Android restart. Android may restore values derived from the APK. Existing source paths are checked; Package Studio does not move APK files.</p><div id="fields"></div></div>
+<div id="signingPanel" hidden>
+<h2>Signing certificates</h2>
+<p class="hint">Paste a replacement certificate in the empty box as DER hex or PEM, then choose Review changes. Leave the box blank to keep the current certificate.</p>
+<p class="hint">These edits change the cached signing record. A mismatch with the APK can cause Android to reject the package or an update. Review the change and backup before applying.</p>
+<p id="signingSummary" class="hint"></p><div id="signingFields"></div>
+</div>
+<div id="xmlPanel" hidden><p class="hint">Complete stored package entry, including signing and library records. Edit certificates from Signing. Identity IDs and keyset references are read-only.</p><pre id="xml"></pre></div>
+<div id="dumpPanel" hidden><p class="hint">Current Package Manager output, including source directories, manifest metadata, components, permissions, and per-user state.</p><button id="loadDump" class="secondary">Load Android details</button><pre id="dump"></pre></div>
+<div class="savebar"><div><span id="dirty">No changes</span><p id="editorNotice" class="hint"></p></div><button id="review" disabled>Review changes</button></div>
+</section></article>
+</main>
+<section class="history"><div class="section-heading"><h2>Change history</h2><span class="muted">Backups stay on this device</span></div><div id="history">No edits have been applied.</div></section>
+<footer>Package Studio · IQOOSu root tools · Local access</footer>
+<dialog id="reviewDialog"><form method="dialog"><div class="section-heading"><h2>Review changes</h2><button class="secondary" value="cancel">Close</button></div><p id="reviewPackage" class="mono"></p><div id="diff"></div><p class="hint">This saves a pending edit. Use Apply &amp; restart Android when ready. IQOOSu saves a private backup before writing. If the package changes first, the edit is rejected.</p><p id="reviewNotice" class="hint" role="status"></p><button id="stage" type="button">Queue edit</button></form></dialog>
+<dialog id="confirmDialog"><form method="dialog"><h2>Confirm action</h2><p id="confirmText"></p><div class="dialog-actions"><button class="secondary" value="cancel">Cancel</button><button id="confirmYes" value="yes">Continue</button></div></form></dialog>
+<dialog id="modeDialog"><form method="dialog"><div class="section-heading"><h2 id="modeTitle">Field action</h2><button class="secondary">Close</button></div></form><div id="modeOptions"></div></dialog>
+</body></html>

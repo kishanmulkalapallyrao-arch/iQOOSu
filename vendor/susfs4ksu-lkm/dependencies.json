@@ -1,0 +1,9 @@
+{
+  "source": "https://github.com/inforcqb/susfs4ksu-for-lkm",
+  "release": "v2.3.0-r18.9-1",
+  "note": "LKM port of SUSFS (simonpunk/susfs4ksu logic); loaded via its own standalone insmod loader, no kernel/boot image patch.",
+  "files": [
+    {"file": "susfs_guard_lkm-android15-6.6.ko", "for": "Android 15, kernel 6.6 (matches this device: 6.6.127-android15)", "sha256": "a6ecb1331fc5baf1d4f82b60ab09736b3c3d391112ed5b9a1f1b9b36ca4e19ed"},
+    {"file": "susfs_insmod", "for": "standalone loader (no KernelSU/ksud dependency)", "sha256": "0dbd44178aee66128ffdd33e30c91bc0ffdce01397def8f993aa6075d4adc316"}
+  ]
+}

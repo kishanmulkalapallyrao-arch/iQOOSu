@@ -1,0 +1,126 @@
+<overlay>
+ <item target="color/dock_background_color" value="0x88e9f3ff" />
+ <item target="color/dock_background_color" value="0x88536680" config="night" />
+ <item target="color/dock_background_color_20CCCCCC" value="0x88e9f3ff" />
+ <item target="color/dock_background_color_20CCCCCC" value="0x88536680" config="night" />
+ <item target="color/dock_background_color_20DBDBDB" value="0x88e9f3ff" />
+ <item target="color/dock_background_color_20DBDBDB" value="0x88536680" config="night" />
+ <item target="color/dock_background_color_25CCCCCC" value="0x88e9f3ff" />
+ <item target="color/dock_background_color_25CCCCCC" value="0x88536680" config="night" />
+ <item target="color/dock_background_color_25D9D9D9" value="0x88e9f3ff" />
+ <item target="color/dock_background_color_25D9D9D9" value="0x88536680" config="night" />
+ <item target="color/dock_background_color_30404040" value="0x88e9f3ff" />
+ <item target="color/dock_background_color_30404040" value="0x88536680" config="night" />
+ <item target="color/dock_background_color_30D9D9D9" value="0x88e9f3ff" />
+ <item target="color/dock_background_color_30D9D9D9" value="0x88536680" config="night" />
+ <item target="color/dock_background_color_30E6E6E6" value="0x88e9f3ff" />
+ <item target="color/dock_background_color_30E6E6E6" value="0x88536680" config="night" />
+ <item target="color/dock_background_color_35E6E6E6" value="0x88e9f3ff" />
+ <item target="color/dock_background_color_35E6E6E6" value="0x88536680" config="night" />
+ <item target="color/dock_background_color_35F2F2F2" value="0x88e9f3ff" />
+ <item target="color/dock_background_color_35F2F2F2" value="0x88536680" config="night" />
+ <item target="color/dock_background_color_404D4D4D" value="0x88e9f3ff" />
+ <item target="color/dock_background_color_404D4D4D" value="0x88536680" config="night" />
+ <item target="color/dock_background_color_45404040" value="0x88e9f3ff" />
+ <item target="color/dock_background_color_45404040" value="0x88536680" config="night" />
+ <item target="color/dock_background_color_50595959" value="0x88e9f3ff" />
+ <item target="color/dock_background_color_50595959" value="0x88536680" config="night" />
+ <item target="color/dock_background_color_60595959" value="0x88e9f3ff" />
+ <item target="color/dock_background_color_60595959" value="0x88536680" config="night" />
+ <item target="color/drawer_bg_light_color" value="0xe6eaf3ff" />
+ <item target="color/drawer_bg_light_color" value="0xe6eaf3ff" config="night" />
+ <item target="color/drawer_bg_night_color" value="0xe616253a" />
+ <item target="color/drawer_bg_night_color" value="0xe616253a" config="night" />
+ <item target="color/drawer_blur_popup_window_bg_color_1" value="0xb3eef6ff" />
+ <item target="color/drawer_blur_popup_window_bg_color_1" value="0xb323364f" config="night" />
+ <item target="color/drawer_blur_popup_window_bg_color_1_night" value="0xb323364f" />
+ <item target="color/drawer_blur_popup_window_bg_color_1_night" value="0xb323364f" config="night" />
+ <item target="color/drawer_blur_popup_window_bg_color_2" value="0xb3eef6ff" />
+ <item target="color/drawer_blur_popup_window_bg_color_2" value="0xb323364f" config="night" />
+ <item target="color/drawer_blur_popup_window_bg_color_2_night" value="0xb323364f" />
+ <item target="color/drawer_blur_popup_window_bg_color_2_night" value="0xb323364f" config="night" />
+ <item target="color/drawer_blur_title_layout_bg_color_1" value="0xb3eef6ff" />
+ <item target="color/drawer_blur_title_layout_bg_color_1" value="0xb323364f" config="night" />
+ <item target="color/drawer_blur_title_layout_bg_color_2" value="0xb3eef6ff" />
+ <item target="color/drawer_blur_title_layout_bg_color_2" value="0xb323364f" config="night" />
+ <item target="color/drawer_blur_title_layout_bg_night" value="0xb323364f" />
+ <item target="color/drawer_blur_title_layout_bg_night" value="0xb323364f" config="night" />
+ <item target="color/drawer_folder_bg_color" value="0xb3eef6ff" />
+ <item target="color/drawer_folder_bg_color" value="0xb323364f" config="night" />
+ <item target="color/drawer_folder_bg_color_light" value="0xb3eef6ff" />
+ <item target="color/drawer_folder_bg_color_light" value="0xb3eef6ff" config="night" />
+ <item target="color/drawer_folder_bg_color_night" value="0xb323364f" />
+ <item target="color/drawer_folder_bg_color_night" value="0xb323364f" config="night" />
+ <item target="color/drawer_group_blur_bg_color" value="0xb3eef6ff" />
+ <item target="color/drawer_group_blur_bg_color" value="0xb323364f" config="night" />
+ <item target="color/drawer_group_blur_bg_color_night" value="0xb323364f" />
+ <item target="color/drawer_group_blur_bg_color_night" value="0xb323364f" config="night" />
+ <item target="color/drawer_layout_bg_dark" value="0xe616253a" />
+ <item target="color/drawer_layout_bg_dark" value="0xe616253a" config="night" />
+ <item target="color/drawer_layout_bg_light" value="0xe6eaf3ff" />
+ <item target="color/drawer_layout_bg_light" value="0xe6eaf3ff" config="night" />
+ <item target="color/drawer_layout_bg_night" value="0xe616253a" />
+ <item target="color/drawer_layout_bg_night" value="0xe616253a" config="night" />
+ <item target="color/drawer_layout_bg_night_with_alpha" value="0xe616253a" />
+ <item target="color/drawer_layout_bg_night_with_alpha" value="0xe616253a" config="night" />
+ <item target="color/drawer_layout_bg_static_alpha" value="0xe6eaf3ff" />
+ <item target="color/drawer_layout_bg_static_alpha" value="0xe616253a" config="night" />
+ <item target="color/drawer_layout_bg_static_alpha_night" value="0xe616253a" />
+ <item target="color/drawer_layout_bg_static_alpha_night" value="0xe616253a" config="night" />
+ <item target="color/drawer_layout_bg_with_alpha" value="0xe6eaf3ff" />
+ <item target="color/drawer_layout_bg_with_alpha" value="0xe616253a" config="night" />
+ <item target="color/folder_background_color_deep" value="0x99eef6ff" />
+ <item target="color/folder_background_color_deep" value="0x99465b76" config="night" />
+ <item target="color/folder_background_color_deep_dark" value="0x99465b76" />
+ <item target="color/folder_background_color_deep_dark" value="0x99465b76" config="night" />
+ <item target="color/folder_background_color_light_dark" value="0x99465b76" />
+ <item target="color/folder_background_color_light_dark" value="0x99eef6ff" config="night" />
+ <item target="color/folder_blur_color" value="0x99eef6ff" />
+ <item target="color/folder_blur_color" value="0x99465b76" config="night" />
+ <item target="color/folder_blur_color_night" value="0x99465b76" />
+ <item target="color/folder_blur_color_night" value="0x99465b76" config="night" />
+ <item target="color/folder_icon_blur_bg_style_1_color_1" value="0x99eef6ff" />
+ <item target="color/folder_icon_blur_bg_style_1_color_1" value="0x99465b76" config="night" />
+ <item target="color/folder_icon_blur_bg_style_1_color_1_new" value="0x99eef6ff" />
+ <item target="color/folder_icon_blur_bg_style_1_color_1_new" value="0x99465b76" config="night" />
+ <item target="color/folder_icon_blur_bg_style_1_color_1_night" value="0x99465b76" />
+ <item target="color/folder_icon_blur_bg_style_1_color_1_night" value="0x99465b76" config="night" />
+ <item target="color/folder_icon_blur_bg_style_1_color_2" value="0x99eef6ff" />
+ <item target="color/folder_icon_blur_bg_style_1_color_2" value="0x99465b76" config="night" />
+ <item target="color/folder_icon_blur_bg_style_1_color_2_night" value="0x99465b76" />
+ <item target="color/folder_icon_blur_bg_style_1_color_2_night" value="0x99465b76" config="night" />
+ <item target="color/folder_icon_blur_bg_style_2_color_1" value="0x99eef6ff" />
+ <item target="color/folder_icon_blur_bg_style_2_color_1" value="0x99465b76" config="night" />
+ <item target="color/folder_icon_blur_bg_style_2_color_1_night" value="0x99465b76" />
+ <item target="color/folder_icon_blur_bg_style_2_color_1_night" value="0x99465b76" config="night" />
+ <item target="color/folder_icon_blur_bg_style_2_color_2" value="0x99eef6ff" />
+ <item target="color/folder_icon_blur_bg_style_2_color_2" value="0x99465b76" config="night" />
+ <item target="color/folder_icon_blur_bg_style_2_color_2_night" value="0x99465b76" />
+ <item target="color/folder_icon_blur_bg_style_2_color_2_night" value="0x99465b76" config="night" />
+ <item target="color/folder_icon_blur_bg_style_3_color_1" value="0x99eef6ff" />
+ <item target="color/folder_icon_blur_bg_style_3_color_1" value="0x99465b76" config="night" />
+ <item target="color/folder_icon_blur_bg_style_3_color_1_night" value="0x99465b76" />
+ <item target="color/folder_icon_blur_bg_style_3_color_1_night" value="0x99465b76" config="night" />
+ <item target="color/folder_icon_blur_bg_style_3_color_2" value="0x99eef6ff" />
+ <item target="color/folder_icon_blur_bg_style_3_color_2" value="0x99465b76" config="night" />
+ <item target="color/folder_icon_blur_bg_style_3_color_2_night" value="0x99465b76" />
+ <item target="color/folder_icon_blur_bg_style_3_color_2_night" value="0x99465b76" config="night" />
+ <item target="color/folder_icon_blur_bg_style_color_2" value="0x99eef6ff" />
+ <item target="color/folder_icon_blur_bg_style_color_2" value="0x99465b76" config="night" />
+ <item target="color/folder_icon_blur_bg_style_color_2_night" value="0x99465b76" />
+ <item target="color/folder_icon_blur_bg_style_color_2_night" value="0x99465b76" config="night" />
+ <item target="color/folder_icon_blur_enter_bg_color" value="0x99eef6ff" />
+ <item target="color/folder_icon_blur_enter_bg_color" value="0x99465b76" config="night" />
+ <item target="color/folder_icon_blur_enter_bg_color_night" value="0x99465b76" />
+ <item target="color/folder_icon_blur_enter_bg_color_night" value="0x99465b76" config="night" />
+ <item target="color/half_drawer_blur_bg_color_1" value="0xb3eef6ff" />
+ <item target="color/half_drawer_blur_bg_color_1" value="0xb323364f" config="night" />
+ <item target="color/half_drawer_blur_bg_color_2" value="0xb3eef6ff" />
+ <item target="color/half_drawer_blur_bg_color_2" value="0xb323364f" config="night" />
+ <item target="color/half_drawer_blur_bg_color_night" value="0xb323364f" />
+ <item target="color/half_drawer_blur_bg_color_night" value="0xb323364f" config="night" />
+ <item target="color/hotseat_background_color" value="0x88e9f3ff" />
+ <item target="color/hotseat_background_color" value="0x88536680" config="night" />
+ <item target="color/recents_menu_background_color" value="0xe6f1f7ff" />
+ <item target="color/recents_menu_background_color" value="0xe62b3b53" config="night" />
+</overlay>

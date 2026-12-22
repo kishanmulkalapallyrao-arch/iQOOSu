@@ -1,0 +1,30 @@
+<overlay>
+ <item target="color/global_actions_grid_background" value="0xe0edf5ff" />
+ <item target="color/global_actions_grid_background" value="0xe02a394f" config="night" />
+ <item target="color/global_actions_lite_background" value="0xe0edf5ff" />
+ <item target="color/global_actions_lite_background" value="0xe02a394f" config="night" />
+ <item target="color/global_actions_lite_button_background" value="0xe0edf5ff" />
+ <item target="color/global_actions_lite_button_background" value="0xe02a394f" config="night" />
+ <item target="color/global_actions_separated_background" value="0xe0edf5ff" />
+ <item target="color/global_actions_separated_background" value="0xe02a394f" config="night" />
+ <item target="color/originui_dialog_background" value="0xe0edf5ff" />
+ <item target="color/originui_dialog_background" value="0xe02a394f" config="night" />
+ <item target="color/vivo_heads_up_notification_background" value="0xd9f2f8ff" />
+ <item target="color/vivo_heads_up_notification_background" value="0xd925344a" config="night" />
+ <item target="color/vivo_keyguard_focus_mode_bg_color_night" value="0x99536782" />
+ <item target="color/vivo_keyguard_focus_mode_bg_color_night" value="0x99536782" config="night" />
+ <item target="color/vivo_keyguard_notification_background_color" value="0xd9f2f8ff" />
+ <item target="color/vivo_keyguard_notification_background_color" value="0xd925344a" config="night" />
+ <item target="color/vivo_keyguard_notification_background_color_dark" value="0xd925344a" />
+ <item target="color/vivo_keyguard_notification_background_color_dark" value="0xd925344a" config="night" />
+ <item target="color/vivo_keyguard_notification_background_color_no_alpha" value="0xd9f2f8ff" />
+ <item target="color/vivo_keyguard_notification_background_color_no_alpha" value="0xd925344a" config="night" />
+ <item target="color/vivo_nativeblur_notification_background" value="0xd9f2f8ff" />
+ <item target="color/vivo_nativeblur_notification_background" value="0xd925344a" config="night" />
+ <item target="color/vivo_nativeblur_notification_block_color" value="0xd9f2f8ff" />
+ <item target="color/vivo_nativeblur_notification_block_color" value="0xd925344a" config="night" />
+ <item target="color/vivo_notification_background_color" value="0xd9f2f8ff" />
+ <item target="color/vivo_notification_background_color" value="0xd925344a" config="night" />
+ <item target="color/vivo_notification_background_color_no_alpha" value="0xd9f2f8ff" />
+ <item target="color/vivo_notification_background_color_no_alpha" value="0xd925344a" config="night" />
+</overlay>

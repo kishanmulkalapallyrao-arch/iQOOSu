@@ -1,0 +1,14 @@
+[
+  {
+    "file": "liquidglass-v2.0.11.aar",
+    "sha256": "8218f8075c3c447241f2a1e96d502fc48718c6d007e9e05347bb9669901f13a9"
+  },
+  {
+    "file": "renderer.jar",
+    "sha256": "299909cae9eb14cb0d33b4ad289f98167cd6ec784ee99965c8547cc8f27a49ba"
+  },
+  {
+    "file": "kotlin-stdlib-2.0.21.jar",
+    "sha256": "f31cc53f105a7e48c093683bbd5437561d1233920513774b470805641bedbc09"
+  }
+]

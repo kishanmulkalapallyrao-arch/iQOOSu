@@ -1,0 +1,13 @@
+/* Shared compact, touch-friendly geometry for package inspection and editing. */
+button,input,select,textarea { min-height: 48px; border-radius: 14px; }
+button { white-space: normal; line-height: 1.4; padding: 10px 14px; }
+body { line-height: 1.5; }
+aside,article,.queue,.restart-status,.field,.signing-card { border-radius: 20px; }
+.tabs,.filters,.toolbar,.queue-actions { gap: 8px; flex-wrap: wrap; }
+.tab,.filter { flex-shrink: 0; }
+.package-heading h2,#packageName { overflow-wrap: anywhere; }
+.hint { line-height: 1.55; }
+.savebar { gap: 12px; padding: 12px 16px; border-radius: 20px 20px 0 0; }
+:focus-visible { outline: 2px solid #d6bcfa; outline-offset: 3px; }
+@media(max-width:480px) { main { padding: 12px; } .savebar,.queue { flex-wrap: wrap; } .savebar button { width: 100%; } .field { padding: 12px; } }
+@media(prefers-reduced-motion:reduce) { *,*::before,*::after { transition-duration: .01ms !important; animation-duration: .01ms !important; scroll-behavior: auto !important; } }

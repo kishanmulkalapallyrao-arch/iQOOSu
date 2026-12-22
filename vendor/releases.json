@@ -1,0 +1,22 @@
+[
+  {
+    "file": "Zygisk-Next-1.5.2-864-a4a72ce-release.zip",
+    "sha256": "ce50b13fecb9e4456db69ef17b715f7cfbc094004dd9f30f7d6348dfab619a96",
+    "verified_files": 42
+  },
+  {
+    "file": "Vector-v2.2-3080-Release.zip",
+    "sha256": "9ee8323575d615f7b3f1076ff60b2a63a49390ef11881b52632311a37f6f79cc",
+    "verified_files": 27
+  },
+  {
+    "file": "NoMount-v2.2.0-release-605.zip",
+    "sha256": "d40277cb8f495b78711fb72e5f19a79ab2627eba2f0eb2aec60b5fc8019fae83",
+    "verified_files": 0
+  },
+  {
+    "file": "HMA-OSS-IQOOSu-queryfix-2.zip",
+    "sha256": "850199ba9388238fa8ddffb873664279a4f4828a2bcc2b98c4cd3c07d1dfcafb",
+    "verified_files": 0
+  }
+]

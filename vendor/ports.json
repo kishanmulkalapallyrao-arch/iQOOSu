@@ -1,0 +1,26 @@
+[
+  {
+    "component": "iqoo_spcl",
+    "version": "1.1.1 (3)",
+    "file": "app/src/main/assets/ports/iqoo_spcl/renderer.apk",
+    "source": "/data/adb/modules/iqoo_spcl/renderer.apk",
+    "sha256": "7e4e01c426fae0cd20f33783a70ec45ab304c413539fce7498b106885bb7cd42",
+    "provenance": "Existing module from the owner's connected I2401; runtime binary unchanged"
+  },
+  {
+    "component": "liquidglass",
+    "version": "0.2.5 (8)",
+    "file": "app/src/main/assets/ports/liquidglass/renderer.apk",
+    "source": "/data/adb/modules/liquidglass/renderer.apk",
+    "sha256": "43ca23876809078ccff7cbb420797f0034884b47828ee0382a67d3933048bf9a",
+    "provenance": "Existing module from the owner's connected I2401; runtime binary unchanged"
+  },
+  {
+    "component": "keystore_viewer",
+    "version": "v1.0.0 (100)",
+    "file": "app/src/main/assets/ports/keystore_viewer/keytool.jar",
+    "source": "/data/adb/modules/keystore_viewer/keytool.jar",
+    "sha256": "2ddad7c5a2611fb7abbacd9027cf8a1c0e2e26d14fdb85ba54c76fb35bd50605",
+    "provenance": "Existing module from the owner's connected I2401; runtime binary unchanged"
+  }
+]

@@ -1,0 +1,8 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="dev.iqoosu.loadprobe">
+    <uses-sdk android:minSdkVersion="28" android:targetSdkVersion="37" />
+    <application android:label="Vector load-only diagnostic" android:hasCode="true">
+        <meta-data android:name="xposedmodule" android:value="true" />
+        <meta-data android:name="xposeddescription" android:value="Diagnostic control; installs no hooks and changes no API results" />
+        <meta-data android:name="xposedminversion" android:value="82" />
+    </application>
+</manifest>

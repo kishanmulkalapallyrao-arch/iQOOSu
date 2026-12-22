@@ -1,0 +1,12 @@
+[
+  {
+    "file": "zygisk.hpp",
+    "url": "https://raw.githubusercontent.com/topjohnwu/zygisk-module-sample/7bb941ac8edfcffd1d23761e401c45ca95409dc1/module/jni/zygisk.hpp",
+    "sha256": "fc6523882c0f8659b4fcd1e04ffb07d3a948090e5a8c08817af6e2b506a078d0"
+  },
+  {
+    "file": "json.hpp",
+    "url": "https://raw.githubusercontent.com/nlohmann/json/v3.11.3/single_include/nlohmann/json.hpp",
+    "sha256": "9bea4c8066ef4a1c206b2be5a36302f8926f7fdc6087af5d20b417d0cf103ea6"
+  }
+]
